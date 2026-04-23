@@ -1,0 +1,24 @@
+checkov-lambda-scan:
+  extends: .checkov-iac-scanning
+  stage: iac-scanning
+  variables:
+    MODULE_SCAN_PATH: "lambda/"
+  rules:
+    - changes: ["lambda/*"]
+
+snyk-lambda-scan:
+  extends: .snyk-iac-scanning
+  stage: iac-scanning
+  variables:
+    MODULE_SCAN_PATH: "lambda/"
+  rules:
+    - changes: ["lambda/*"]
+
+
+terrascan-lambda-scan:
+  extends: .terrascan-iac-scanning
+  stage: iac-scanning
+  variables:
+    MODULE_SCAN_PATH: "lambda/"
+  rules:
+    - changes: ["lambda/*"]

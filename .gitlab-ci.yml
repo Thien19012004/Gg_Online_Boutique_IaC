@@ -1,0 +1,31 @@
+include:
+  # Include templates từ project khác
+  - project: 'thesis7100538/ci-templates'
+    file: 'iac-scan/checkov.gitlab-ci.yml'
+    ref: main
+  - project: 'thesis7100538/ci-templates'
+    file: 'iac-scan/snyk.gitlab-ci.yml'
+    ref: main
+  - project: 'thesis7100538/ci-templates'
+    file: 'iac-scan/terrascan.gitlab-ci.yml'
+    ref: main
+  
+  # Include các file CI từ modules
+  - local: 'modules/vpc-eks/.gitlab-ci.yml'
+  - local: 'lambda/.gitlab-ci.yml'
+  - local: 'ecr/.gitlab-ci.yml'
+  - local: 'iam/falco/.gitlab-ci.yml'
+  - local: 'iam/online-boutique/.gitlab-ci.yml'
+  - local: 'cloudflare/.gitlab-ci.yml'
+  - local: 'secret-manager/.gitlab-ci.yml'
+
+stages:
+  - iac-scanning
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request"
+    - if: $CI_COMMIT_BRANCH == "main"
+
+variables:
+  DEFAULT_TAGS: "thesis"

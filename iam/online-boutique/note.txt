@@ -1,0 +1,2 @@
+# change secret-arn in role-policy
+#change eks uid in trust policy

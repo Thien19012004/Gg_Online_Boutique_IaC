@@ -1,0 +1,24 @@
+checkov-vpc-eks-scan:
+  extends: .checkov-iac-scanning
+  stage: iac-scanning
+  variables:
+    MODULE_SCAN_PATH: "modules/vpc-eks"
+  rules:
+    - changes: ["modules/vpc-eks/*"]
+
+snyk-vpc-eks-scan:
+  extends: .snyk-iac-scanning
+  stage: iac-scanning
+  variables:
+    MODULE_SCAN_PATH: "modules/vpc-eks"
+  rules:
+    - changes: ["modules/vpc-eks/*"]
+
+
+terrascan-vpc-eks-scan:
+  extends: .terrascan-iac-scanning
+  stage: iac-scanning
+  variables:
+    MODULE_SCAN_PATH: "modules/vpc-eks"
+  rules:
+    - changes: ["modules/vpc-eks/*"]

@@ -1,0 +1,20 @@
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Principal": {
+                "Federated": "arn:aws:iam::137763692774:oidc-provider/oidc.eks.ap-southeast-1.amazonaws.com/id/2344720C7528DBB187FF95D5084BA0CA"
+            },
+            "Action": "sts:AssumeRoleWithWebIdentity",
+            "Condition": {
+                "StringEquals": {
+                    "oidc.eks.ap-southeast-1.amazonaws.com/id/2344720C7528DBB187FF95D5084BA0CA:aud": "sts.amazonaws.com"
+                },
+                "StringLike": {
+                    "oidc.eks.ap-southeast-1.amazonaws.com/id/2344720C7528DBB187FF95D5084BA0CA:sub": "system:serviceaccount:online-boutique:*"
+                }
+            }
+        }
+    ]
+}

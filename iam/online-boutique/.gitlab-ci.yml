@@ -1,0 +1,24 @@
+checkov-iam-online-boutique-scan:
+  extends: .checkov-iac-scanning
+  stage: iac-scanning
+  variables:
+    MODULE_SCAN_PATH: "iam/online-boutique/"
+  rules:
+    - changes: ["iam/online-boutique/*"]
+
+snyk-iam-online-boutique-scan:
+  extends: .snyk-iac-scanning
+  stage: iac-scanning
+  variables:
+    MODULE_SCAN_PATH: "iam/online-boutique/"
+  rules:
+    - changes: ["iam/online-boutique/*"]
+
+
+terrascan-iam-online-boutique-scan:
+  extends: .terrascan-iac-scanning
+  stage: iac-scanning
+  variables:
+    MODULE_SCAN_PATH: "iam/online-boutique/"
+  rules:
+    - changes: ["iam/online-boutique/*"]

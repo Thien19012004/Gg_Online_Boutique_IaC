@@ -1,0 +1,23 @@
+checkov-cloudflare-scan:
+  extends: .checkov-iac-scanning
+  stage: iac-scanning
+  variables:
+    MODULE_SCAN_PATH: "cloudflare/"
+  rules:
+    - changes: ["cloudflare/*"]
+
+snyk-cloudflare-scan:
+  extends: .snyk-iac-scanning
+  stage: iac-scanning
+  variables:
+    MODULE_SCAN_PATH: "cloudflare/"
+  rules:
+    - changes: ["cloudflare/*"]
+
+terrascan-cloudflare-scan:
+  extends: .terrascan-iac-scanning
+  stage: iac-scanning
+  variables:
+    MODULE_SCAN_PATH: "cloudflare/"
+  rules:
+    - changes: ["cloudflare/*"]

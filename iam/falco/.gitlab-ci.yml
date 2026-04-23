@@ -1,0 +1,23 @@
+checkov-iam-falco-scan:
+  extends: .checkov-iac-scanning
+  stage: iac-scanning
+  variables:
+    MODULE_SCAN_PATH: "iam/falco/"
+  rules:
+    - changes: ["iam/falco/*"]
+
+snyk-iam-falco-scan:
+  extends: .snyk-iac-scanning
+  stage: iac-scanning
+  variables:
+    MODULE_SCAN_PATH: "iam/falco/"
+  rules:
+    - changes: ["iam/falco/*"]
+
+terrascan-iam-falco-scan:
+  extends: .terrascan-iac-scanning
+  stage: iac-scanning
+  variables:
+    MODULE_SCAN_PATH: "iam/falco/"
+  rules:
+    - changes: ["iam/falco/*"]

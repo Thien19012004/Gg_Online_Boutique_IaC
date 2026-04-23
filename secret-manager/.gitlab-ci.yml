@@ -1,0 +1,23 @@
+checkov-ecr-scan:
+  extends: .checkov-iac-scanning
+  stage: iac-scanning
+  variables:
+    MODULE_SCAN_PATH: "ecr/"
+  rules:
+    - changes: ["ecr/*"]
+
+snyk-ecr-scan:
+  extends: .snyk-iac-scanning
+  stage: iac-scanning
+  variables:
+    MODULE_SCAN_PATH: "ecr/"
+  rules:
+    - changes: ["ecr/*"]
+
+terrascan-ecr-scan:
+  extends: .terrascan-iac-scanning
+  stage: iac-scanning
+  variables:
+    MODULE_SCAN_PATH: "ecr/"
+  rules:
+    - changes: ["ecr/*"]

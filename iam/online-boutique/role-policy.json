@@ -1,0 +1,15 @@
+{
+    "Statement": [
+        {
+            "Action": [
+                "secretsmanager:GetSecretValue",
+                "secretsmanager:DescribeSecret"
+            ],
+            "Effect": "Allow",
+            "Resource": [
+                "arn:aws:secretsmanager:ap-southeast-1:137763692774:secret:dev-online-boutique-o3I8NC"
+            ]
+        }
+    ],
+    "Version": "2012-10-17"
+}
